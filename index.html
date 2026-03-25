@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StrideIQ | Personal Running Plans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="brand-mark">S</span>
+          <div>
+            <p>StrideIQ</p>
+            <span>Run smarter. Recover better.</span>
+          </div>
+        </div>
+        <a href="#planner" class="ghost-link">Build my plan</a>
+      </nav>
+
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Personalized run coaching</p>
+          <h1>Training plans that adapt to your goal, level, and real life.</h1>
+          <p class="lead">
+            Enter your race target, weekly availability, and experience level to get a tailored running plan.
+            Then ask fitness questions about nutrition, pacing, recovery, or staying consistent.
+          </p>
+          <div class="hero-actions">
+            <a href="#planner" class="primary-btn">Start planning</a>
+            <a href="#coach" class="secondary-btn">Ask fitness questions</a>
+          </div>
+          <div class="hero-stats">
+            <article>
+              <strong>5K to marathon</strong>
+              <span>Plans across common distances</span>
+            </article>
+            <article>
+              <strong>Built-in recovery tips</strong>
+              <span>Sleep, hydration, soreness, fueling</span>
+            </article>
+            <article>
+              <strong>Fast answers</strong>
+              <span>Nutrition and training guidance in one place</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="pulse-ring"></div>
+          <div class="card-content">
+            <p class="mini-label">Today’s example focus</p>
+            <h2>Half Marathon in 12 weeks</h2>
+            <ul>
+              <li>3 easy runs to build aerobic strength</li>
+              <li>1 quality workout with pace progression</li>
+              <li>1 long run with recovery built in</li>
+            </ul>
+            <div class="card-footer">
+              <span>Balanced mileage</span>
+              <span>Injury-aware structure</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="planner-section" id="races">
+        <div class="section-heading">
+          <p class="eyebrow">Race planner</p>
+          <h2>Explore upcoming target races and build around one</h2>
+          <p class="section-copy">
+            Browse Melbourne-focused race ideas, compare distance and vibe, and pick one to load into your training setup. This helps you decide what race to aim for next around Melbourne and Victoria.
+          </p>
+        </div>
+        <div id="racePlannerGrid" class="race-grid"></div>
+      </section>
+
+      <section class="planner-section" id="planner">
+        <div class="section-heading">
+          <p class="eyebrow">Plan generator</p>
+          <h2>Create your personalized running roadmap</h2>
+        </div>
+
+        <div class="planner-layout">
+          <form id="planForm" class="planner-form">
+            <label>
+              Your name
+              <input type="text" id="name" placeholder="Jordan" required>
+            </label>
+
+            <label>
+              Main goal
+              <select id="goal" required>
+                <option value="5K">Finish a 5K</option>
+                <option value="10K">Run a 10K</option>
+                <option value="Half Marathon">Half Marathon</option>
+                <option value="Marathon">Marathon</option>
+                <option value="General Fitness">Run for general fitness</option>
+              </select>
+            </label>
+
+            <label>
+              Age
+              <input type="number" id="age" min="12" max="90" value="30" required>
+            </label>
+
+            <label>
+              Current level
+              <select id="level" required>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </label>
+
+            <label>
+              Plan start date
+              <input type="date" id="startDate" required>
+            </label>
+
+            <label>
+              Weeks until goal
+              <input type="number" id="weeks" min="4" max="24" value="12" required>
+            </label>
+
+            <label>
+              Extra days until goal
+              <input type="number" id="extraDays" min="0" max="6" value="0" required>
+            </label>
+
+            <label>
+              Runs per week
+              <input type="number" id="days" min="2" max="7" value="4" required>
+            </label>
+
+            <fieldset class="day-selector">
+              <legend>Days you can realistically run</legend>
+              <div class="checkbox-grid">
+                <label><input type="checkbox" name="availableDay" value="Monday"> Monday</label>
+                <label><input type="checkbox" name="availableDay" value="Tuesday" checked> Tuesday</label>
+                <label><input type="checkbox" name="availableDay" value="Wednesday"> Wednesday</label>
+                <label><input type="checkbox" name="availableDay" value="Thursday" checked> Thursday</label>
+                <label><input type="checkbox" name="availableDay" value="Friday"> Friday</label>
+                <label><input type="checkbox" name="availableDay" value="Saturday" checked> Saturday</label>
+                <label><input type="checkbox" name="availableDay" value="Sunday" checked> Sunday</label>
+              </div>
+            </fieldset>
+
+            <label>
+              Best time to run
+              <select id="runTime" required>
+                <option value="Morning">Morning</option>
+                <option value="Lunch break">Lunch break</option>
+                <option value="Evening">Evening</option>
+                <option value="Mixed">Mixed times</option>
+              </select>
+            </label>
+
+            <label>
+              Watch you use (optional)
+              <select id="watchType">
+                <option value="None">No watch</option>
+                <option value="Smartwatch">Smartwatch</option>
+                <option value="GPS Running Watch">GPS running watch</option>
+              </select>
+            </label>
+
+            <label>
+              Shoes you run in (optional)
+              <input type="text" id="shoeModel" placeholder="Nike Pegasus, Asics Novablast, etc.">
+            </label>
+
+            <label>
+              Race course
+              <select id="courseType">
+                <option value="Flat">Flat</option>
+                <option value="Rolling">Rolling</option>
+                <option value="Hilly">Hilly</option>
+                <option value="Trail">Trail</option>
+              </select>
+            </label>
+
+            <label>
+              Expected weather
+              <select id="weatherType">
+                <option value="Cool">Cool</option>
+                <option value="Mild">Mild</option>
+                <option value="Warm">Warm</option>
+                <option value="Hot">Hot</option>
+              </select>
+            </label>
+
+            <label>
+              Elevation gain
+              <select id="elevationType">
+                <option value="Low">Low</option>
+                <option value="Moderate">Moderate</option>
+                <option value="High">High</option>
+              </select>
+            </label>
+
+            <label>
+              Biggest challenge
+              <select id="challenge" required>
+                <option value="Consistency">Staying consistent</option>
+                <option value="Endurance">Building endurance</option>
+                <option value="Speed">Getting faster</option>
+                <option value="Recovery">Recovering well</option>
+                <option value="Confidence">Confidence and motivation</option>
+              </select>
+            </label>
+
+            <input type="hidden" id="targetRace" value="Custom plan">
+
+            <button type="submit" class="primary-btn wide">Generate my plan</button>
+          </form>
+
+          <section class="plan-output" aria-live="polite">
+            <div id="planResult" class="plan-placeholder">
+              <h3>Your plan will appear here</h3>
+              <p>Fill in your goal and training details to get a tailored weekly structure, focus points, and recovery advice.</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="daily-section">
+          <div class="daily-header">
+            <div>
+              <p class="eyebrow">Weekly breakdown</p>
+              <h3>Click a week to see what to run each day</h3>
+            </div>
+            <p class="section-copy">Each week will show a total kilometer target. Select one to reveal the daily run type and distance.</p>
+          </div>
+          <div class="edit-banner">
+            <p>You can now tweak the plan if you do not like part of it. Change the run type, add or remove a little distance, or mark a session as done or missed.</p>
+          </div>
+          <div id="weekPicker" class="week-picker">
+            <article class="week-chip placeholder-week">
+              <h4>Week 1</h4>
+              <p>Plan pending</p>
+              <span>Generate your plan first</span>
+            </article>
+          </div>
+          <div id="dailyPlan" class="daily-grid">
+            <article class="day-card placeholder-day">
+              <h4>Monday</h4>
+              <p>Plan pending</p>
+              <span>Generate your plan first</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="daily-section">
+          <div class="daily-header">
+            <div>
+              <p class="eyebrow">Run tracker</p>
+              <h3>Log your runs to sharpen the prediction</h3>
+            </div>
+            <p class="section-copy">Add a recent run with distance, total time, pace, and effort. The planner will use it to refine your predicted race time and target pace.</p>
+          </div>
+          <div class="planner-layout tracker-layout">
+            <form id="runLogForm" class="planner-form">
+              <label>
+                Distance (km)
+                <input type="number" id="runDistance" min="1" max="60" step="0.1" placeholder="8">
+              </label>
+              <label>
+                Total time
+                <input type="text" id="runTimeTotal" placeholder="48:30">
+              </label>
+              <label>
+                Pace (min/km)
+                <input type="text" id="runPace" placeholder="6:04">
+              </label>
+              <label>
+                Effort out of 10
+                <input type="number" id="runEffort" min="1" max="10" step="1" placeholder="7">
+              </label>
+              <button type="submit" class="secondary-btn wide">Save this run</button>
+            </form>
+
+            <section class="plan-output">
+              <div id="runInsights" class="plan-placeholder">
+                <h3>Prediction updates will show here</h3>
+                <p>Log a run after training and the site will suggest a race-day pace plus a refreshed finish-time estimate.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="daily-section">
+          <div class="daily-header">
+            <div>
+              <p class="eyebrow">Progress dashboard</p>
+              <h3>See trends from your saved runs</h3>
+            </div>
+            <p class="section-copy">Your recent logs feed pace trends, fitness estimates, and fatigue flags so the plan can stay realistic.</p>
+          </div>
+          <div id="historyDashboard" class="history-grid">
+            <article class="history-card">
+              <h4>No run history yet</h4>
+              <p>Log runs to unlock pace trends, fatigue checks, and race prediction updates.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="daily-section">
+          <div class="daily-header">
+            <div>
+              <p class="eyebrow">Training calendar</p>
+              <h3>See the whole block at a glance</h3>
+            </div>
+            <p class="section-copy">This turns your plan into a more app-like calendar so you can scan the flow of weeks, workouts, and long runs quickly.</p>
+          </div>
+          <div id="trainingCalendar" class="calendar-grid">
+            <article class="calendar-card">
+              <h4>Calendar pending</h4>
+              <p>Generate a plan to unlock the calendar view.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="daily-section">
+          <div class="daily-header">
+            <div>
+              <p class="eyebrow">App tools</p>
+              <h3>Check-ins, reminders, and plan summary</h3>
+            </div>
+            <p class="section-copy">These extra features make the site feel more like a proper running app by tracking recovery, highlighting smart actions, and summarizing your current block.</p>
+          </div>
+          <div class="planner-layout tracker-layout">
+            <form id="checkInForm" class="planner-form">
+              <label>
+                Sleep last night (hours)
+                <input type="number" id="sleepHours" min="0" max="14" step="0.5" placeholder="7.5">
+              </label>
+              <label>
+                Soreness out of 10
+                <input type="number" id="sorenessLevel" min="1" max="10" step="1" placeholder="4">
+              </label>
+              <label>
+                Stress out of 10
+                <input type="number" id="stressLevel" min="1" max="10" step="1" placeholder="5">
+              </label>
+              <label>
+                Motivation out of 10
+                <input type="number" id="motivationLevel" min="1" max="10" step="1" placeholder="7">
+              </label>
+              <button type="submit" class="secondary-btn wide">Save check-in</button>
+            </form>
+
+            <section class="plan-output">
+              <div id="appInsights" class="plan-placeholder">
+                <h3>App-style insights will appear here</h3>
+                <p>Generate a plan and add runs or check-ins to unlock reminders, streaks, guided workout notes, and a shareable summary.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+      </section>
+
+      <section class="coach-section" id="coach">
+        <div class="section-heading">
+          <p class="eyebrow">Fitness assistant</p>
+          <h2>Ask about training, nutrition, recovery, and race prep</h2>
+          <p class="section-copy">
+            This built-in coach gives quick, practical answers for common fitness questions, from what to eat before a long run to how to handle sore legs.
+          </p>
+        </div>
+
+        <div class="coach-panel">
+          <form id="coachForm" class="coach-form">
+            <label for="question">Your question</label>
+            <textarea id="question" rows="4" placeholder="What should I eat before a morning long run?"></textarea>
+            <button type="submit" class="secondary-btn">Ask the coach</button>
+          </form>
+
+          <article id="coachAnswer" class="coach-answer">
+            <h3>Sample answer</h3>
+            <p>Ask a question about hydration, recovery, pacing, strength training, soreness, or race fueling and the coach will respond here.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
